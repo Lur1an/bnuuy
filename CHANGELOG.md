@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to `streameroo`, newest first, reconstructed from Git history
+Notable changes to `bnuuy` (published as `streameroo` up to 0.8.0), newest first, reconstructed from Git history
 and the [crates.io release history](https://crates.io/crates/streameroo/versions).
 Published dates are UTC dates from crates.io. **Yanked** records remain here for
 completeness. **Git-only** versions appeared in `Cargo.toml` but were not published
@@ -8,7 +8,7 @@ to crates.io; their dates identify the version-bump commits, not releases.
 Entries follow development/release order, including the historical `0.1.77`,
 `0.1.771`, and `0.2.11` version numbers.
 
-## bnuuy [0.1.0]
+## [bnuuy 0.1.0]
 
 The crate is renamed from `streameroo` to `bnuuy` and versioning restarts at
 `0.1.0`. It contains everything from `streameroo` 0.8.0 below.
@@ -21,6 +21,14 @@ The crate is renamed from `streameroo` to `bnuuy` and versioning restarts at
 - Rename tracing spans from `streameroo::...` to `bnuuy::...` (for example
   `bnuuy::amqp::publish_with_options`, `bnuuy::consumer`).
 - Change the direct-RPC consumer tag prefix from `streameroo-rpc-` to `bnuuy-rpc-`.
+
+### Fixed
+
+- Fix the `amqp`, `bson`, `telemetry`, and `amqp-test` features failing to compile
+  without the `json` feature: they now enable `serde` themselves.
+- `Auto` JSON decoding now requires the `json` feature and returns an event error
+  without it, matching msgpack and bson.
+- Fix the `Handler` documentation example to use `ConsumerConfig`.
 
 ## [0.8.0]
 
@@ -380,6 +388,8 @@ against the published `0.4.0`, `0.4.1`, and `0.4.2` source archives.
   `AMQPResult`, `Publish`, `PublishReply`, and `DeliveryAction`.
 - `ChannelExt` publishing helpers and RabbitMQ Direct Reply-To RPC support.
 
+[bnuuy 0.1.0]: https://github.com/lur1an/bnuuy/releases/tag/v0.1.0
+[0.8.0]: https://github.com/lur1an/bnuuy/compare/2881437...577ab41
 [0.7.0]: https://github.com/lur1an/streameroo/compare/99ba165...2881437
 [0.6.0]: https://github.com/lur1an/streameroo/compare/5db2665...99ba165
 [0.5.0]: https://github.com/lur1an/streameroo/compare/38e12e8...v0.5.0
