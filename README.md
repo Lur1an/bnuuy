@@ -1,4 +1,4 @@
-# streameroo
+# bnuuy
 
 A mini-framework for building resilient asynchronous AMQP/RabbitMQ consumer applications in Rust.
 
@@ -19,11 +19,11 @@ Built on top of [`amqprs`](https://github.com/gftea/amqprs) and [`tokio`](https:
 
 ## Quickstart
 
-Add `streameroo` to your `Cargo.toml`:
+Add `bnuuy` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-streameroo = "0.7"
+bnuuy = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
 serde = { version = "1", features = ["derive"] }
 anyhow = "1"
@@ -37,8 +37,8 @@ Any `DeserializeOwned` struct works with the built-in `Json<T>` wrapper:
 
 ```rust
 use serde::{Deserialize, Serialize};
-use streameroo::amqp::*;
-use streameroo::event::Json;
+use bnuuy::amqp::*;
+use bnuuy::event::Json;
 
 #[derive(Debug, Serialize, Deserialize)]
 struct MyEvent {
@@ -88,7 +88,7 @@ async fn main() -> anyhow::Result<()> {
         .queue_declare(amqprs::channel::QueueDeclareArguments::new("my-queue"))
         .await?;
 
-    let mut app = Streameroo::new(connection, "my-consumer");
+    let mut app = Bnuuy::new(connection, "my-consumer");
     app.with_graceful_shutdown(tokio::signal::ctrl_c());
     app.consume(
         MyHandler,
@@ -389,7 +389,7 @@ handle.notify_waiters();
 Enable distributed tracing with the `telemetry` feature:
 
 ```toml
-streameroo = { version = "0.7", features = ["telemetry"] }
+bnuuy = { version = "0.1", features = ["telemetry"] }
 ```
 
 ### What it does
@@ -417,7 +417,7 @@ as reviewed on 2026-10-11:
 - `messaging.message.conversation_id` and `messaging.message.id` -- when present
 - `messaging.rabbitmq.message.delivery_tag` -- integer, consumer only
 - `error.type` and error span status on failures. Publish failures use the canonical
-  Rust error type (`amqprs::error::Error` or `streameroo::amqp::connection::ConnectionError`).
+  Rust error type (`amqprs::error::Error` or `bnuuy::amqp::connection::ConnectionError`).
   Consumer failures use `decode_error`, `handler_error`, `result_error`, or `settlement_error`.
 
 The public span helpers omit the queue component because `DeliveryContext` and
@@ -444,7 +444,7 @@ docker compose up -d
 The `telemetry` module is public when the feature is enabled:
 
 ```rust
-use streameroo::amqp::telemetry;
+use bnuuy::amqp::telemetry;
 
 telemetry::inject_context(&otel_context, &mut headers);  // producer: inject into AMQP headers
 let ctx = telemetry::extract_context(&headers);           // consumer: extract from AMQP headers
@@ -459,8 +459,8 @@ let span = telemetry::make_span_from_properties(&props, SpanKind::Producer, "exc
 Convenience macro for building `amqprs::FieldTable` values (e.g. for queue arguments):
 
 ```rust
-use streameroo::field_table;
-use streameroo::amqp::XQueueType;
+use bnuuy::field_table;
+use bnuuy::amqp::XQueueType;
 
 let args = field_table!(
     ("x-queue-type", XQueueType::Quorum),
@@ -506,12 +506,12 @@ Enable the `amqp-test` feature to access the test harness in your own integratio
 
 ```toml
 [dev-dependencies]
-streameroo = { version = "0.7", features = ["amqp-test"] }
+bnuuy = { version = "0.1", features = ["amqp-test"] }
 test-context = "0.3"
 ```
 
 ```rust
-use streameroo::amqp::amqp_test::AMQPTest;
+use bnuuy::amqp::amqp_test::AMQPTest;
 use test_context::test_context;
 
 #[test_context(AMQPTest)]

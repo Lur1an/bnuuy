@@ -46,16 +46,16 @@ impl Error {
     }
 }
 
-pub type StreamerooResult<T> = std::result::Result<T, Error>;
+pub type BnuuyResult<T> = std::result::Result<T, Error>;
 
-pub struct Streameroo {
+pub struct Bnuuy {
     consumer_tag: String,
     shutdown: Arc<Notify>,
     connection: AMQPConnection,
     tasks: Vec<JoinHandle<()>>,
 }
 
-impl Streameroo {
+impl Bnuuy {
     pub fn new(connection: AMQPConnection, consumer_tag: impl Into<String>) -> Self {
         let shutdown = Arc::new(Notify::new());
         Self {
@@ -124,7 +124,7 @@ impl Streameroo {
         &mut self,
         handler: H,
         config: ConsumerConfig,
-    ) -> StreamerooResult<&mut Self>
+    ) -> BnuuyResult<&mut Self>
     where
         H: Handler<E>,
         E: AMQPDecode + Send + 'static,
@@ -139,7 +139,7 @@ impl Streameroo {
         handler: H,
         options: BasicConsumeArguments,
         qos_args: BasicQosArguments,
-    ) -> StreamerooResult<&mut Self>
+    ) -> BnuuyResult<&mut Self>
     where
         H: Handler<E>,
         E: AMQPDecode + Send + 'static,
@@ -225,7 +225,7 @@ mod test {
             counter: counter.clone(),
         };
 
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         ctx.connection
             .publish("", &queue, Json(TestEvent("hello".into())))
             .await?;
@@ -277,7 +277,7 @@ mod test {
         channel
             .queue_declare(QueueDeclareArguments::new(&queue))
             .await?;
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             ReplyToHandler,
             ConsumerConfig {
@@ -348,7 +348,7 @@ mod test {
             counter: counter.clone(),
         };
 
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             handler,
             ConsumerConfig {
@@ -409,7 +409,7 @@ mod test {
             counter: counter.clone(),
         };
 
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             handler,
             ConsumerConfig {
@@ -471,7 +471,7 @@ mod test {
             counter: counter.clone(),
         };
 
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             handler,
             ConsumerConfig {
@@ -553,7 +553,7 @@ mod test {
         let handler = AllExtractorsHandler {
             success: success.clone(),
         };
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             handler,
             ConsumerConfig {
@@ -612,7 +612,7 @@ mod test {
             .queue_declare(QueueDeclareArguments::new(forward_queue))
             .await?;
 
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             PublishForwardHandler,
             ConsumerConfig {
@@ -667,7 +667,7 @@ mod test {
             invoked: invoked.clone(),
         };
 
-        let mut app = Streameroo::new(ctx.connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(ctx.connection.clone(), "test-consumer");
         app.consume(
             handler,
             ConsumerConfig {
@@ -743,7 +743,7 @@ mod test {
             counter: counter.clone(),
         };
 
-        let mut app = Streameroo::new(connection.clone(), "test-consumer");
+        let mut app = Bnuuy::new(connection.clone(), "test-consumer");
         app.consume(
             handler,
             ConsumerConfig {

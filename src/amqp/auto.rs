@@ -48,8 +48,17 @@ where
         };
         match content_type {
             "application/json" | "json" => {
-                let event = serde_json::from_slice(&payload).map_err(Error::event)?;
-                Ok(Self(event))
+                #[cfg(feature = "json")]
+                {
+                    let event = serde_json::from_slice(&payload).map_err(Error::event)?;
+                    Ok(Self(event))
+                }
+                #[cfg(not(feature = "json"))]
+                {
+                    Err(Error::Event(
+                        "To Auto decode json content, enable the 'json' feature".into(),
+                    ))
+                }
             }
             "application/msgpack" | "msgpack" => {
                 #[cfg(feature = "msgpack")]

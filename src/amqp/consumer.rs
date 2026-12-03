@@ -44,7 +44,7 @@ pub struct ConsumerConfig {
 
 impl ConsumerConfig {
     /// Turns this configuration into the AMQP types required by `amqprs` functions.
-    /// `consumer_tag` is left out of the config type as it is part of the `Streameroo` runner
+    /// `consumer_tag` is left out of the config type as it is part of the `Bnuuy` runner
     /// struct
     pub(crate) fn into_amqp(
         self,
@@ -125,7 +125,7 @@ impl<H> Consumer<H> {
         #[cfg(not(feature = "telemetry"))]
         let span = {
             let delivery_tag = ctx.delivery_tag;
-            tracing::span!(tracing::Level::INFO, "streameroo::consumer", delivery_tag)
+            tracing::span!(tracing::Level::INFO, "bnuuy::consumer", delivery_tag)
         };
 
         let fut = async move {

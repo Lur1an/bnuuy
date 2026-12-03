@@ -52,7 +52,7 @@ pub trait ChannelExt {
 }
 
 impl ChannelExt for amqprs::channel::Channel {
-    #[tracing::instrument(name = "streameroo::amqp::direct_rpc", skip(self, timeout, event))]
+    #[tracing::instrument(name = "bnuuy::amqp::direct_rpc", skip(self, timeout, event))]
     async fn direct_rpc<E, T>(
         &mut self,
         exchange: &str,
@@ -64,7 +64,7 @@ impl ChannelExt for amqprs::channel::Channel {
         E: Encode,
         T: Decode,
     {
-        let consumer_tag = format!("streameroo-rpc-{}", Uuid::new_v4());
+        let consumer_tag = format!("bnuuy-rpc-{}", Uuid::new_v4());
         let mut args = BasicConsumeArguments::new(DIRECT_REPLY_TO_QUEUE, &consumer_tag);
         args.manual_ack(false);
 
@@ -95,7 +95,7 @@ impl ChannelExt for amqprs::channel::Channel {
     }
 
     #[tracing::instrument(
-        name = "streameroo::amqp::publish_with_options",
+        name = "bnuuy::amqp::publish_with_options",
         skip(self, event),
         fields(
             exchange = args.exchange,
@@ -148,7 +148,7 @@ impl ChannelExt for AMQPConnection {
     }
 
     #[tracing::instrument(
-        name = "streameroo::amqp::publish_with_options",
+        name = "bnuuy::amqp::publish_with_options",
         skip(self, event),
         fields(
             exchange = args.exchange,

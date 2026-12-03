@@ -8,6 +8,20 @@ to crates.io; their dates identify the version-bump commits, not releases.
 Entries follow development/release order, including the historical `0.1.77`,
 `0.1.771`, and `0.2.11` version numbers.
 
+## bnuuy [0.1.0]
+
+The crate is renamed from `streameroo` to `bnuuy` and versioning restarts at
+`0.1.0`. It contains everything from `streameroo` 0.8.0 below.
+
+### Breaking changes
+
+- Rename the crate to `bnuuy`: replace `streameroo = "..."` with `bnuuy = "0.1"`
+  and `use streameroo::...` with `use bnuuy::...`.
+- Rename `Streameroo` to `Bnuuy` and `StreamerooResult<T>` to `BnuuyResult<T>`.
+- Rename tracing spans from `streameroo::...` to `bnuuy::...` (for example
+  `bnuuy::amqp::publish_with_options`, `bnuuy::consumer`).
+- Change the direct-RPC consumer tag prefix from `streameroo-rpc-` to `bnuuy-rpc-`.
+
 ## [0.8.0]
 
 ### Breaking changes

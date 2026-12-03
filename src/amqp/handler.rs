@@ -9,8 +9,8 @@ use std::future::Future;
 /// # #[cfg(feature = "json")]
 /// # {
 /// use std::convert::Infallible;
-/// use streameroo::amqp::{DeliveryContext, Handler, Streameroo, StreamerooResult};
-/// use streameroo::event::Json;
+/// use bnuuy::amqp::{Bnuuy, BnuuyResult, ConsumerConfig, DeliveryContext, Handler};
+/// use bnuuy::event::Json;
 ///
 /// #[derive(Clone)]
 /// struct MyHandler;
@@ -35,10 +35,10 @@ use std::future::Future;
 ///     }
 /// }
 ///
-/// async fn register(app: &mut Streameroo) -> StreamerooResult<()> {
+/// async fn register(app: &mut Bnuuy) -> BnuuyResult<()> {
 ///     let handler = MyHandler;
-///     app.consume::<Vec<u8>, _>(handler.clone(), "bytes", 1).await?;
-///     app.consume::<Json<String>, _>(handler, "strings", 1).await?;
+///     app.consume::<Vec<u8>, _>(handler.clone(), ConsumerConfig::new("bytes")).await?;
+///     app.consume::<Json<String>, _>(handler, ConsumerConfig::new("strings")).await?;
 ///     Ok(())
 /// }
 /// # }

@@ -248,7 +248,7 @@ mod telemetry_tests {
             assert!(producer.end_time >= completed_at);
             let publish_call = spans
                 .iter()
-                .find(|span| span.name == "streameroo::amqp::publish_with_options")
+                .find(|span| span.name == "bnuuy::amqp::publish_with_options")
                 .unwrap();
             assert_eq!(producer.parent_span_id, publish_call.span_context.span_id());
             let error_type = producer

@@ -186,7 +186,7 @@ mod json {
 pub use json::*;
 
 #[cfg(feature = "bson")]
-mod streameroo_bson {
+mod bnuuy_bson {
     use std::ops::{Deref, DerefMut};
 
     use super::*;
@@ -245,4 +245,4 @@ mod streameroo_bson {
 }
 
 #[cfg(feature = "bson")]
-pub use streameroo_bson::*;
+pub use bnuuy_bson::*;
